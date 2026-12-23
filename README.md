@@ -1,5 +1,11 @@
 # QQ Shit Bot
 
+基于 **OpenClaw + Docker** 的跨平台 QQ 群聊与私聊机器人（[MIT License](LICENSE)），在容器内封装官方 QQBot 2.x 插件，并通过被 gitignore 的 `deploy/openclaw/.env` 接入 OpenAI-compatible Codex 反代处理文字与图片理解。
+
+- **群聊上下文与自动恢复：** 按群独立维护候选历史窗口与 60 分钟空闲重置，由 `context-recovery` 守护进程自动重置溢出或卡死会话，并过滤内部诊断错误输出。
+- **双接入路径与扩展玩法：** 支持官方 QQ Adapter 与可选 NapCatQQ + OneBot 11 反向 WebSocket 并行接入；Linux Codex overlay 另提供海龟汤、成语接龙、行测刷题等 CPU-only 群聊小游戏及按需启动的 TTS/ASR/ComfyUI 辅助服务。
+- **默认最小暴露面：** 全局禁用 `exec`/`read`/`write` 工具，Gateway Control UI 与 Windows/macOS 只读 Operations Console 默认仅绑定 `127.0.0.1`，真实凭据均不写入仓库。
+
 这是一个 QQ 群聊机器人项目。当前唯一运行形态是 **OpenClaw + Docker**:OpenClaw `2026.8.2` 与官方 QQBot 2.x 插件 `@tencent-connect/openclaw-qqbot` `2.0.3` 全部运行在 Docker 中,宿主机不安装 OpenClaw、Node.js 或 QQ 插件。
 
 无论 Windows、macOS、Linux、WSL 还是硬件型号，Bot 都使用 Docker Compose 运行；文字和图片理解统一通过 OpenAI-compatible Codex 反代调用 `gpt-5.6-luna`。反代地址与 token 只从被 gitignore 的 `deploy/openclaw/.env` 读取，不把任何真实凭据写入仓库。Docker Desktop 默认使用 `host.docker.internal` 访问宿主机反代，Linux Codex overlay 使用 host network 时可以填写 `http://127.0.0.1:18317/v1`。
